@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bimbola Oyelade: software and strings</title>
+<meta name="description" content="Bimbola Oyelade, computer science student at the University of Houston. Projects, music, resume and links.">
+<link rel="icon" href="pick.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="pick-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Index-First, a portfolio run as a list of what is active · genre: atmospheric · theme: Midnight (deal 3/3, seed personal-portfolio-student-guitarist-038e·1fd72b71·2026-12-03·r0) · job: hire · draw: manual
+ * hero: Settled, head and line over six live strings · nav: edge-aligned, wordmark, four links and the sound switch · footer: mast · imagery: the product, screenshots of Follicle and Dr. Smith · signature: six guitar strings behind the whole page, plucked by pointer or finger, tuned E A D G B E
+ * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, no photos of Bimbola or of playing yet; slots are named in the hand-over */
+/* Hallmark · note · theme motion says nothing follows the cursor; the user asked for a pointer-reactive background, so the strings answer the pointer and settle */
+@import url("./tokens.css?v=2");
+@import url("./base.css");
+
+body { font-stretch: 100%; }
+#strings { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: var(--z-base); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 82%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav .container { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 500; text-decoration: none; margin-right: auto; }
+.pick { width: 28px; height: 28px; transition: transform var(--dur-short) var(--ease-out); }
+.pick__body { fill: var(--color-accent); }
+.pick__mark { stroke: var(--color-accent-ink); }
+.wordmark:hover .pick { transform: rotate(-12deg); }
+.nav ul { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.sound { min-height: 40px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); background: none; color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.sound:hover { background: var(--color-paper-2); }
+.sound[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 48rem) { .nav ul { display: none; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-hair) solid transparent; border-radius: var(--radius-pill); font-weight: 500; text-decoration: none; color: var(--color-ink); cursor: pointer; background: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-focus); }
+.btn--secondary { border-color: var(--color-rule-2); }
+.btn--secondary:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+h1, h2 { font-weight: var(--display-weight); font-stretch: var(--display-stretch); line-height: 1.04; }
+h3 { font-weight: 500; }
+.fig { font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: -0.03em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.muted { color: var(--color-muted); }
+
+/* hero */
+.hero { min-height: calc(100svh - 65px); display: grid; align-content: end; padding-block: var(--space-3xl) var(--space-2xl); }
+.hero h1 { max-width: 14ch; }
+.hero .lead { margin-block: var(--space-lg) var(--space-xl); color: var(--color-ink-2); }
+.hint { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+.settle { animation: settle var(--dur-long) var(--ease-out) both; }
+@keyframes settle { from { opacity: 0.6; } }
+
+section.block { padding-block: var(--section-gap-s); }
+.head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+
+/* active projects banner */
+.marquee { overflow: hidden; border-block: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+.marquee__track { display: flex; width: max-content; gap: var(--space-2xl); padding-block: var(--space-lg); will-change: transform; }
+.marquee__track span { font-size: var(--text-display-s); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: var(--tracking-display); white-space: nowrap; color: var(--color-ink-2); }
+.marquee__track span:nth-child(odd) { color: var(--color-ink); }
+
+.projects { display: grid; gap: var(--space-3xl); }
+.project { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.project:nth-child(even) .project__shot { order: 2; }
+.project__shot { margin: 0; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.project__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.project__body { display: grid; gap: var(--space-md); align-content: end; }
+.project__body h3 { font-size: var(--text-section); font-weight: var(--display-weight); font-stretch: var(--display-stretch); line-height: 1.04; }
+.status { font-size: var(--text-sm); color: var(--color-muted); }
+.status strong { color: var(--color-accent); font-weight: 500; }
+@media (max-width: 52rem) { .project { grid-template-columns: minmax(0, 1fr); } .project:nth-child(even) .project__shot { order: 0; } }
+
+/* skills rows */
+.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows h3 { font-size: var(--text-title); font-stretch: var(--display-stretch); font-weight: var(--display-weight); }
+@media (max-width: 40rem) { .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } }
+
+/* music */
+.music { background: var(--color-paper-2); }
+.music__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; }
+.music .fig { font-size: calc(var(--text-display) * 2); }
+.music .fig small { font-size: var(--text-xl); font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--color-ink-2); margin-left: var(--space-sm); }
+.inst-fact { margin-top: var(--space-md); font-size: var(--text-lead); color: var(--color-ink-2); max-width: 30ch; }
+.instruments { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-lg) 0; }
+.instruments button { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); background: none; color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.instruments button:hover { background: var(--color-paper-3); }
+.instruments button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.instruments button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stage { position: relative; min-height: 340px; background: var(--color-paper-3); padding: var(--space-md); display: grid; align-content: center; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; perspective: 800px; }
+@media (hover: hover) { .stage { cursor: none; } }
+#stage-hint { margin-top: var(--space-sm); }
+.tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform var(--dur-long) var(--ease-out); }
+.inst { width: 100%; height: auto; overflow: visible; }
+.inst * { vector-effect: non-scaling-stroke; }
+.inst .line, .inst .line *, .inst .string, .inst .key, .inst .pad, .inst .tdrum { stroke: var(--color-accent); stroke-width: 1.4; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.inst .depth, .inst .depth * { stroke: var(--color-accent-2); stroke-width: 1; fill: none; opacity: 0.55; }
+.inst .solid { fill: var(--color-paper-3); }
+.inst text { fill: var(--color-muted); stroke: none; font-size: 7px; font-family: var(--font-body); text-anchor: end; }
+.inst .hitline { stroke: transparent; stroke-width: 12; vector-effect: none; pointer-events: stroke; cursor: inherit; }
+.inst .string .str { transform-box: fill-box; transform-origin: center; }
+.inst .string.hit .str { stroke: var(--color-ink); animation: twang 0.42s linear; }
+@keyframes twang { 0%, 100% { transform: translateY(0); } 15% { transform: translateY(-1.6px); } 30% { transform: translateY(1.4px); } 45% { transform: translateY(-1px); } 60% { transform: translateY(0.8px); } 80% { transform: translateY(-0.4px); } }
+.inst .key { pointer-events: all; }
+.inst .key .face { fill: var(--color-paper-2); }
+.inst .key.black .top { fill: var(--color-paper); }
+.inst .key { transition: transform var(--dur-micro) var(--ease-out); }
+.inst .key.hit { transform: translateY(2px); }
+.inst .key.hit .solid:not(.face) { fill: color-mix(in oklab, var(--color-accent) 35%, var(--color-paper-3)); }
+.inst .pad, .inst .tdrum { pointer-events: all; transform-box: fill-box; transform-origin: center; }
+.inst .pad.hit .head, .inst .tdrum.hit .head { fill: color-mix(in oklab, var(--color-accent) 30%, var(--color-paper-3)); }
+.inst .kick.hit { animation: thump 0.3s var(--ease-out); }
+.inst .snare.hit .head { animation: thump 0.2s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+.inst .hat .cym { transform-box: fill-box; transform-origin: center; }
+.inst .hat.hit .cym { animation: wobble 0.4s var(--ease-out); }
+@keyframes thump { 40% { transform: scale(0.97); } }
+@keyframes wobble { 25% { transform: rotate(-4deg); } 60% { transform: rotate(2deg); } }
+.inst .cords path { stroke: var(--color-accent); stroke-width: 1; fill: none; }
+.inst .body { fill: var(--color-paper-2); }
+.inst .swing { transform-box: view-box; transform-origin: 205px 16px; }
+.inst .tdrum.hit .swing { animation: sway 0.6s var(--ease-out); }
+@keyframes sway { 30% { transform: rotate(1.6deg); } 65% { transform: rotate(-0.8deg); } }
+.inst .pad.tom1.hit .head, .inst .pad.tom2.hit .head, .inst .pad.floor.hit .head { animation: thump 0.25s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+.btn[aria-busy="true"] { cursor: progress; }
+.tool { position: absolute; left: 0; top: 0; width: 44px; height: 44px; pointer-events: none; transform: translate(var(--x, 0), var(--y, 0)); z-index: var(--z-raised); stroke: var(--color-ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.stage:not(:hover) .tool { visibility: hidden; }
+.tool .fill { fill: var(--color-ink); stroke: none; }
+.tool .thick { stroke-width: 3.5; }
+.tool.strike { animation: strike 0.18s var(--ease-out); }
+@keyframes strike { 40% { transform: translate(var(--x, 0), var(--y, 0)) translate(2px, 3px) rotate(-8deg); } }
+@media (hover: none) { .tool { display: none; } }
+@media (max-width: 52rem) { .music__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* camera work */
+.camera { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
+.camera__text { display: grid; gap: var(--space-md); }
+.reel { position: relative; margin: 0; aspect-ratio: 16 / 9; background: var(--color-paper-2); box-shadow: var(--shadow-card); overflow: hidden; }
+.reel img, .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.reel__play { position: absolute; left: var(--space-lg); bottom: var(--space-lg); min-height: 52px; padding: 0 var(--space-lg); border: 0; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.reel__play:hover { background: var(--color-focus); }
+.reel__play:active { transform: translateY(1px); }
+.reel__play:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 52rem) { .camera { grid-template-columns: minmax(0, 1fr); } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); }
+.stat { display: grid; gap: var(--space-sm); align-content: space-between; min-height: 200px; padding: var(--space-lg); background: var(--color-paper-2); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.stat:hover { background: var(--color-paper-3); }
+.stat:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stat .fig { font-size: var(--text-display-s); }
+.stat .fig[data-empty] { color: var(--color-rule-2); }
+.stat .note { font-size: var(--text-xs); color: var(--color-muted); }
+.stat .note[data-live] { color: var(--color-accent); }
+@media (max-width: 64rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:last-child { grid-column: 1 / -1; } }
+
+/* resume */
+.resume { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.resume dl { margin: 0; display: grid; gap: var(--space-md); }
+.resume dt { font-size: var(--text-sm); color: var(--color-muted); }
+.resume dd { margin: 0; font-size: var(--text-lg); }
+.resume .actions { justify-content: flex-start; }
+@media (max-width: 52rem) { .resume { grid-template-columns: minmax(0, 1fr); } }
+
+/* footer mast */
+footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
+.mast { font-size: clamp(3rem, 12vw, 11rem); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: -0.03em; line-height: 0.9; margin-bottom: var(--space-xl); overflow-wrap: break-word; min-width: 0; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.foot ul { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.foot a { text-decoration: none; color: var(--color-ink); }
+.foot a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+</style>
+</head>
+<body>
+<canvas id="strings" aria-hidden="true"></canvas>
+<div class="page">
+  <nav class="nav" aria-label="Main">
+    <div class="container">
+      <a class="wordmark" href="#top"><svg class="pick" viewBox="0 0 100 100" aria-hidden="true"><path class="pick__body" d="M50 5C79 5 95 15 95 32C95 57 66 86 50 95C34 86 5 57 5 32C5 15 21 5 50 5Z"/><path class="pick__mark" d="M40 22V62" stroke-width="9" stroke-linecap="round"/><circle class="pick__mark" cx="52" cy="52" r="12" fill="none" stroke-width="9"/></svg>Bimbola</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#camera">Camera</a></li>
+        <li><a href="#resume">Resume</a></li>
+      </ul>
+      <button class="sound" type="button" aria-pressed="false" id="sound">Sound off</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero container settle">
+      <h1>Hi, I&rsquo;m Bimbola. I build things.</h1>
+      <p class="lead">Computer science at the University of Houston, looking for software engineering internships.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#projects">See what I'm building</a>
+        <a class="btn btn--secondary" href="#resume">Resume</a>
+      </div>
+      <p class="hint">Run your pointer or finger across the strings. Turn sound on to hear them.</p>
+    </header>
+
+    <section id="projects" aria-labelledby="projects-head">
+      <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+      <div class="container block" style="padding-block: var(--section-gap-s)">
+        <div class="head">
+          <h2 id="projects-head">Active projects</h2>
+        </div>
+        <div class="projects" id="project-list">
+          <article class="project">
+            <figure class="project__shot"><img src="shots/follicle.jpg" width="1440" height="900" alt="Follicle home page: a field of 3D hairs behind the headline Every hair keeps its own clock" loading="lazy"></figure>
+            <div class="project__body">
+              <p class="status"><strong>Live</strong> on Vercel</p>
+              <h3>Follicle</h3>
+              <p class="muted">A guide to how hair grows, set over a three.js hair field that parts under your pointer.</p>
+              <div class="actions"><a class="btn btn--secondary" href="https://follicle-hair.vercel.app" target="_blank" rel="noopener">Open Follicle</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure class="project__shot"><img src="shots/drsmith.jpg" width="1440" height="900" alt="Dr. Smith home page: Websites for local shops, starter prices from 150 dollars" loading="lazy"></figure>
+            <div class="project__body">
+              <p class="status"><strong>Live</strong> on Vercel</p>
+              <h3>Dr. Smith</h3>
+              <p class="muted">My web design business: one-page sites for local shops, built from their real photos and prices, with online ordering and Stripe payments.</p>
+              <div class="actions"><a class="btn btn--secondary" href="https://drsmith.vercel.app" target="_blank" rel="noopener">Open Dr. Smith</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <figure class="project__shot"><img src="shots/handhold.jpg" width="1440" height="900" alt="Handhold home page: a hand to hold through the day" loading="lazy"></figure>
+            <div class="project__body">
+              <p class="status"><strong>Live</strong> on Vercel</p>
+              <h3>Handhold</h3>
+              <p class="muted">A free app that plans your day three ways, checks in on how you're doing and guides your breathing with your phone's vibration.</p>
+              <div class="actions"><a class="btn btn--secondary" href="https://handhold-two.vercel.app" target="_blank" rel="noopener">Open Handhold</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="block" aria-labelledby="skills-head">
+      <div class="container">
+        <div class="head"><h2 id="skills-head">What I work with</h2></div>
+        <ul class="rows">
+          <li><h3>Languages</h3><p>C++, Python, Java</p></li>
+          <li><h3>Web</h3><p>HTML, CSS, JSON, three.js, deploys on Vercel</p></li>
+          <li><h3>How I build</h3><p>AI-assisted coding: I direct coding agents, review what they write and ship it.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="music" class="block music" aria-labelledby="music-head">
+      <div class="container music__grid">
+        <div>
+          <p class="fig" id="inst-fig"><span id="inst-years">5</span><small id="inst-unit">years on guitar</small></p>
+          <p class="inst-fact" id="inst-fact" aria-live="polite">The strings behind this page.</p>
+        </div>
+        <div>
+          <h2 id="music-head">The strings behind this page are mine.</h2>
+          <div class="instruments" role="group" aria-label="Pick an instrument">
+            <button type="button" data-inst="guitar" aria-pressed="true">Guitar</button>
+            <button type="button" data-inst="bass" aria-pressed="false">Bass</button>
+            <button type="button" data-inst="piano" aria-pressed="false">Piano</button>
+            <button type="button" data-inst="drums" aria-pressed="false">Drums</button>
+            <button type="button" data-inst="dundun" aria-pressed="false">Gángan</button>
+          </div>
+          <div class="stage" id="stage" aria-label="Play it"></div>
+          <p class="label" id="stage-hint"></p>
+          <div class="actions" style="margin-top: var(--space-md)"><button class="btn btn--secondary" id="demo" type="button">Play the demo</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="camera" class="block" aria-labelledby="camera-head">
+      <div class="container camera">
+        <div class="camera__text">
+          <h2 id="camera-head">Behind the camera, too.</h2>
+          <p class="muted">I shoot, cut and add the effects myself: cinematography, camera work and VFX. As NSBE&rsquo;s marketing officer I&rsquo;ve made 50+ photos and videos for the chapter.</p>
+          <p class="label">From &ldquo;(mini) SIDE QUESTS&rdquo;, October 2026</p>
+          <div class="actions"><a class="btn btn--secondary" href="https://www.youtube.com/watch?v=AZvt9_AZI1Q" target="_blank" rel="noopener">Watch the full video</a></div>
+        </div>
+        <figure class="reel" id="reel" data-video="AZvt9_AZI1Q" data-start="0" data-end="30">
+          <img src="https://i.ytimg.com/vi/AZvt9_AZI1Q/maxresdefault.jpg" alt="Still from the video (mini) SIDE QUESTS" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/AZvt9_AZI1Q/hqdefault.jpg'">
+          <button class="reel__play" type="button" aria-label="Play a 30-second clip">Play the clip</button>
+        </figure>
+      </div>
+    </section>
+    <section id="links" class="block" aria-labelledby="links-head">
+      <div class="container">
+        <div class="head">
+          <h2 id="links-head">Find me</h2>
+          <p class="muted">Counts marked live update on their own.</p>
+        </div>
+        <div class="stats">
+          <a class="stat" href="https://github.com/bimoye" target="_blank" rel="noopener" data-platform="github">
+            <span class="label">GitHub, @bimoye</span>
+            <span class="fig" data-empty>0</span>
+            <span class="note">Followers</span>
+          </a>
+          <a class="stat" href="https://www.youtube.com/@codenameb0" target="_blank" rel="noopener" data-platform="youtube">
+            <span class="label">YouTube, @codenameb0</span>
+            <span class="fig" data-empty>0</span>
+            <span class="note">Not connected yet</span>
+          </a>
+          <a class="stat" href="https://www.tiktok.com/@codenameb0" target="_blank" rel="noopener" data-platform="tiktok">
+            <span class="label">TikTok, @codenameb0</span>
+            <span class="fig" data-empty>0</span>
+            <span class="note">Not connected yet</span>
+          </a>
+          <a class="stat" href="https://www.instagram.com/codenameb0" target="_blank" rel="noopener" data-platform="instagram">
+            <span class="label">Instagram, @codenameb0</span>
+            <span class="fig" data-empty>0</span>
+            <span class="note">Not connected yet</span>
+          </a>
+          <a class="stat" href="https://www.linkedin.com/in/boyelade06/" target="_blank" rel="noopener">
+            <span class="label">LinkedIn</span>
+            <span class="fig" style="font-size: var(--text-title)">Connect</span>
+            <span class="note">Or email bimoye06@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="block" aria-labelledby="resume-head">
+      <div class="container resume">
+        <div>
+          <div class="head"><h2 id="resume-head">Resume</h2></div>
+          <dl>
+            <div><dt>School</dt><dd>University of Houston, BS in Computer Science, May 2029</dd></div>
+            <div><dt>Leadership</dt><dd>Marketing Committee Officer, National Society of Black Engineers, 2025 to now</dd></div>
+            <div><dt>Work</dt><dd>Garden Associate, Home Depot, 2026. Lead Front End Associate, Walmart, 2024</dd></div>
+            <div><dt>Looking for</dt><dd>Software engineering internships</dd></div>
+          </dl>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" id="resume-btn" href="resume.pdf" download aria-disabled="true">Download resume (PDF)</a>
+          <a class="btn btn--secondary" href="mailto:bimoye06@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="mast" aria-hidden="true">codenameb0</p>
+      <p style="margin-bottom: var(--space-xl)"><a class="btn btn--secondary" href="mailto:bimoye06@gmail.com">Say hi: bimoye06@gmail.com</a></p>
+      <div class="foot">
+        <ul>
+          <li><a href="mailto:bimoye06@gmail.com">bimoye06@gmail.com</a></li>
+          <li><a href="https://github.com/bimoye" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/boyelade06/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@codenameb0" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@codenameb0" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.instagram.com/codenameb0" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <p>Bimbola Oyelade, Houston</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ---------- projects banner: add a name here and it joins the loop ---------- */
+const ACTIVE = ['Follicle', 'Dr. Smith', 'Handhold'];
+(() => {
+  const track = document.getElementById('marquee');
+  const set = [];
+  for (let i = 0; i < 6; i++) ACTIVE.forEach((n) => set.push(n));
+  track.innerHTML = [...set, ...set].map((n) => `<span>${n}</span>`).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  let x = 0, last = performance.now(), lastY = scrollY, boost = 0, visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(track);
+  const tick = (t) => {
+    const dt = Math.min(50, t - last); last = t;
+    const dy = scrollY - lastY; lastY = scrollY;
+    boost += (Math.abs(dy) * 0.6 - boost) * 0.1;
+    if (visible) {
+      x -= (0.04 + boost * 0.02) * dt;
+      const half = track.scrollWidth / 2;
+      if (-x >= half) x += half;
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- the strings ---------- */
+(() => {
+  const cvs = document.getElementById('strings');
+  const ctx = cvs.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const C_RULE = css.getPropertyValue('--color-rule-2').trim();
+  const C_LIT = css.getPropertyValue('--color-accent').trim();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NOTES = [329.63, 246.94, 196.0, 146.83, 110.0, 82.41]; // high e on top, like tab
+  const N = 72;
+  let W = 0, H = 0, dpr = 1;
+  const strings = NOTES.map((f, i) => ({ f, i, y: 0, w: 1 + i * 0.45, pos: new Float32Array(N), vel: new Float32Array(N), energy: 0 }));
+
+  function layout() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cvs.width = W * dpr; cvs.height = H * dpr;
+    const top = H * 0.16, gap = (H * 0.62) / 5;
+    strings.forEach((s, i) => { s.y = top + gap * i; });
+    draw();
+  }
+
+  /* sound: Karplus-Strong pluck, only after the switch is pressed */
+  let ac = null, soundOn = false;
+  const btn = document.getElementById('sound');
+  btn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    btn.setAttribute('aria-pressed', soundOn);
+    btn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac && ac.state === 'suspended') ac.resume();
+  });
+  function pluckSound(f, amt) {
+    if (!soundOn || !ac) return;
+    const sr = ac.sampleRate, len = Math.floor(sr * 2.2), buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    const p = Math.round(sr / f), ring = new Float32Array(p);
+    for (let i = 0; i < p; i++) ring[i] = Math.random() * 2 - 1;
+    let k = 0;
+    for (let i = 0; i < len; i++) { const n = (k + 1) % p; const v = 0.4985 * (ring[k] + ring[n]); d[i] = ring[k]; ring[k] = v; k = n; }
+    const src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = buf; g.gain.value = Math.min(0.35, 0.08 + amt * 0.01);
+    src.connect(g).connect(ac.destination); src.start();
+  }
+
+  function pluck(s, x, amt) {
+    const at = Math.max(2, Math.min(N - 3, Math.round((x / W) * (N - 1))));
+    const a = Math.max(-26, Math.min(26, amt));
+    for (let j = 1; j < N - 1; j++) {
+      const shape = j <= at ? j / at : (N - 1 - j) / (N - 1 - at);
+      s.pos[j] += a * shape; s.vel[j] = 0;
+    }
+    s.energy = 1;
+    pluckSound(s.f, Math.abs(a));
+    wake();
+  }
+
+  /* pointer and touch: crossing a string plucks it */
+  let px = null, py = null;
+  function move(x, y) {
+    if (px !== null) {
+      for (const s of strings) {
+        if ((py - s.y) * (y - s.y) < 0) {
+          const t = (s.y - py) / (y - py), cx = px + (x - px) * t;
+          pluck(s, cx, (y - py) * 0.9 + (y > py ? 6 : -6));
+        }
+      }
+    }
+    px = x; py = y;
+  }
+  addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerleave', () => { px = py = null; });
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; px = t.clientX; py = t.clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: true });
+  /* scrolling brushes the strings lightly */
+  let lastScroll = scrollY;
+  addEventListener('scroll', () => {
+    const d = scrollY - lastScroll; lastScroll = scrollY;
+    if (Math.abs(d) > 14 && !reduce) {
+      const s = strings[Math.floor(Math.random() * 6)];
+      pluck(s, W * (0.2 + Math.random() * 0.6), Math.sign(d) * Math.min(10, Math.abs(d) * 0.15));
+    }
+  }, { passive: true });
+
+  function step() {
+    let any = false;
+    for (const s of strings) {
+      if (s.energy < 0.002) continue;
+      any = true;
+      const k = 0.42, damp = 0.985 - s.i * 0.002;
+      for (let sub = 0; sub < 2; sub++) {
+        for (let j = 1; j < N - 1; j++) s.vel[j] = (s.vel[j] + k * (s.pos[j - 1] + s.pos[j + 1] - 2 * s.pos[j])) * damp;
+        for (let j = 1; j < N - 1; j++) s.pos[j] += s.vel[j];
+      }
+      let e = 0; for (let j = 0; j < N; j++) e = Math.max(e, Math.abs(s.pos[j]));
+      s.energy = Math.min(1, e / 12);
+      if (e < 0.05) { s.pos.fill(0); s.vel.fill(0); s.energy = 0; }
+    }
+    return any;
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const s of strings) {
+      ctx.beginPath();
+      for (let j = 0; j < N; j++) {
+        const x = (j / (N - 1)) * W, y = s.y + (reduce ? 0 : s.pos[j]);
+        j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.lineWidth = s.w;
+      ctx.strokeStyle = C_RULE; ctx.globalAlpha = 1; ctx.stroke();
+      if (s.energy > 0.01 && !reduce) { ctx.strokeStyle = C_LIT; ctx.globalAlpha = Math.min(0.9, s.energy); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let running = false;
+  function frame() {
+    const any = step();
+    draw();
+    if (any && !document.hidden) requestAnimationFrame(frame); else running = false;
+  }
+  function wake() { if (reduce) return; if (!running) { running = true; requestAnimationFrame(frame); } }
+
+  addEventListener('resize', layout);
+  layout();
+  /* one soft strum on load so the strings announce themselves */
+  if (!reduce) setTimeout(() => strings.forEach((s, i) => setTimeout(() => { const was = soundOn; soundOn = false; pluck(s, W * 0.72, 7); soundOn = was; }, i * 70)), 500);
+})();
+
+/* ---------- live counts ---------- */
+(() => {
+  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n);
+  const show = (platform, count, note) => {
+    const card = document.querySelector(`[data-platform="${platform}"]`);
+    if (!card || count == null) return;
+    const f = card.querySelector('.fig'), n = card.querySelector('.note');
+    f.textContent = fmt(count); f.removeAttribute('data-empty');
+    n.textContent = note; n.setAttribute('data-live', '');
+  };
+  const cached = (key, ms, get) => {
+    try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.t < ms) return Promise.resolve(c.v); } catch {}
+    return get().then((v) => { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch {} return v; });
+  };
+  /* GitHub: public API, free, no key */
+  cached('gh-bimoye', 36e5, () => fetch('https://api.github.com/users/bimoye').then((r) => r.ok ? r.json() : Promise.reject()))
+    .then((u) => show('github', u.followers, `Followers, live. ${u.public_repos} public repo${u.public_repos === 1 ? "" : "s"}`)).catch(() => {});
+  /* YouTube, TikTok, Instagram: through /api/stats once it is deployed with keys */
+  fetch('/api/stats').then((r) => r.ok ? r.json() : Promise.reject()).then((s) => {
+    if (s.youtube) show('youtube', s.youtube, 'Subscribers, live');
+    if (s.tiktok) show('tiktok', s.tiktok, 'Followers, live');
+    if (s.instagram) show('instagram', s.instagram, 'Followers, live');
+  }).catch(() => {});
+})();
+
+/* ---------- camera reel: loads YouTube only when pressed, plays the chosen part ---------- */
+(() => {
+  const r = document.getElementById('reel'); if (!r) return;
+  r.querySelector('.reel__play').addEventListener('click', () => {
+    const { video, start, end } = r.dataset;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&start=${start}&end=${end}&playsinline=1&rel=0&modestbranding=1`;
+    f.title = 'Clip from (mini) SIDE QUESTS'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    r.replaceChildren(f);
+  });
+})();
+
+/* ---------- resume: the button turns on when resume.pdf is in this folder ---------- */
+(() => {
+  const b = document.getElementById('resume-btn');
+  const off = () => { b.setAttribute('aria-disabled', 'true'); b.textContent = 'Resume PDF coming soon'; };
+  b.addEventListener('click', (e) => { if (b.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  fetch('resume.pdf', { method: 'HEAD' }).then((r) => {
+    if (r.ok && (r.headers.get('content-type') || '').includes('pdf')) b.removeAttribute('aria-disabled'); else off();
+  }).catch(off);
+})();
+</script>
+<script type="module" src="instruments.js?v=6"></script>
+</body>
+</html>
