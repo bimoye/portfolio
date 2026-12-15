@@ -50,9 +50,12 @@ function start() {
     const css = getComputedStyle(document.documentElement);
     rule = css.getPropertyValue('--color-rule-2').trim(); lit = css.getPropertyValue('--color-accent').trim();
   }
+  const finger = matchMedia('(pointer: coarse)').matches;
   function layout() {
+    // On phones the address bar slides in and out as you scroll. That changes the height a little, over and over: ignore it.
+    if (finger && W === innerWidth && Math.abs(innerHeight - H) < 180) return;
     dpr = Math.min(2, devicePixelRatio || 1);
-    W = innerWidth; H = innerHeight;
+    W = innerWidth; H = finger ? cvs.offsetHeight || innerHeight : innerHeight;
     cvs.width = W * dpr; cvs.height = H * dpr;
     strings.forEach((s) => { s.y = H * 0.16 + ((H * 0.62) / 5) * (5 - s.i); });
     draw();
@@ -121,14 +124,18 @@ function start() {
   }
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { px = py = null; });
-  addEventListener('touchstart', (e) => { const t = e.touches[0]; px = t.clientX; py = t.clientY; }, { passive: true });
-  addEventListener('touchmove', (e) => { const t = e.touches[0]; if (!scrolling()) move(t.clientX, t.clientY); else { px = t.clientX; py = t.clientY; } }, { passive: true });
+  // On a phone, dragging means scrolling, and scrolling already plays the chord. A tap near a string strums it.
+  addEventListener('click', (e) => {
+    if (!finger || e.target.closest('a, button, input, label, [tabindex]')) return;
+    const near = strings.reduce((a, b) => (Math.abs(b.y - e.clientY) < Math.abs(a.y - e.clientY) ? b : a));
+    if (Math.abs(near.y - e.clientY) > 60) return;
+    player.next(); strings.forEach((s) => setTimeout(() => pluck(s, e.clientX, 10, player.note(s.i)), s.i * 45));
+  });
 
   /* ---------- scrolling: one string every so many pixels, never faster than the ear can follow ---------- */
-  let lastY = scrollY, travel = 0, lastRoll = 0, lastScroll = -1e9;
-  const scrolling = () => performance.now() - lastScroll < 120;
+  let lastY = scrollY, travel = 0, lastRoll = 0;
   addEventListener('scroll', () => {
-    const d = scrollY - lastY, t = performance.now(); lastY = scrollY; lastScroll = t;
+    const d = scrollY - lastY, t = performance.now(); lastY = scrollY;
     if (reduce || !d) return;
     if (Math.sign(d) !== Math.sign(travel)) travel = 0;
     travel += d;
