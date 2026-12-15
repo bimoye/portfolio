@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bimbola Oyelade: software and strings</title>
-<meta name="description" content="Bimbola Oyelade, computer science student at the University of Houston. Projects, music, resume and links.">
+<meta name="description" content="Bimbola Oyelade, computer science student at the University of North Texas. Projects, music, resume and links.">
 <link rel="icon" href="pick.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="pick-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,7 +207,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
   <main id="top">
     <header class="hero container settle">
       <h1>Hi, I&rsquo;m Bimbola. I build things.</h1>
-      <p class="lead">Computer science at the University of Houston, looking for software engineering internships.</p>
+      <p class="lead">Computer science at the University of North Texas, looking for software engineering internships.</p>
       <div class="actions">
         <a class="btn btn--primary" href="#projects">See what I'm building</a>
         <a class="btn btn--secondary" href="#resume">Resume</a>
@@ -222,6 +222,15 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
           <h2 id="projects-head">Active projects</h2>
         </div>
         <div class="projects" id="project-list">
+          <article class="project">
+            <figure class="project__shot"><img src="shots/dryrun.jpg" width="1440" height="900" alt="Dry Run home page: a real trading day drawn as candlesticks above the headline Lose pretend money first" loading="lazy"></figure>
+            <div class="project__body">
+              <p class="status"><strong>Live</strong> on Vercel</p>
+              <h3>Dry Run</h3>
+              <p class="muted">A practice trading site: pick a model, give it $50,000 of pretend money and ask its agent how it’s doing. Anyone can join with a PIN.</p>
+              <div class="actions"><a class="btn btn--secondary" href="https://dryrun-trading.vercel.app" target="_blank" rel="noopener">Open Dry Run</a></div>
+            </div>
+          </article>
           <article class="project">
             <figure class="project__shot"><img src="shots/follicle.jpg" width="1440" height="900" alt="Follicle home page: a field of 3D hairs behind the headline Every hair keeps its own clock" loading="lazy"></figure>
             <div class="project__body">
@@ -341,7 +350,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
         <div>
           <div class="head"><h2 id="resume-head">Resume</h2></div>
           <dl>
-            <div><dt>School</dt><dd>University of Houston, BS in Computer Science, May 2029</dd></div>
+            <div><dt>School</dt><dd>University of North Texas, BS in Computer Science, May 2029</dd></div>
             <div><dt>Leadership</dt><dd>Marketing Committee Officer, National Society of Black Engineers, 2025 to now</dd></div>
             <div><dt>Work</dt><dd>Garden Associate, Home Depot, 2026. Lead Front End Associate, Walmart, 2024</dd></div>
             <div><dt>Looking for</dt><dd>Software engineering internships</dd></div>
@@ -376,7 +385,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
 
 <script>
 /* ---------- projects banner: add a name here and it joins the loop ---------- */
-const ACTIVE = ['Follicle', 'Dr. Smith', 'Handhold'];
+const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
 (() => {
   const track = document.getElementById('marquee');
   const set = [];
