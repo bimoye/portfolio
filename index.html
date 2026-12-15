@@ -41,6 +41,8 @@ body { font-stretch: 100%; }
 .sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (max-width: 48rem) { .nav ul { display: none; } .nav .container { gap: var(--space-xs); } }
 
+section[tabindex="-1"]:focus { outline: none; }
+
 /* shade picker */
 .shade-btn { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .dab { width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); }
@@ -495,6 +497,7 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
   }).catch(off);
 })();
 </script>
+<script type="module" src="glide.js?v=1"></script>
 <script type="module" src="strings.js?v=1"></script>
 <script type="module" src="shade.js?v=1"></script>
 <script type="module" src="instruments.js?v=7"></script>
