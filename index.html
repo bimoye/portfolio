@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<script>try { const h = +localStorage.getItem("shade"); if (h >= 0 && h <= 360 && localStorage.getItem("shade") !== null) document.documentElement.style.setProperty("--h", h); } catch {}</script>
 <style>
 /* Hallmark · shape: Index-First, a portfolio run as a list of what is active · genre: atmospheric · theme: Midnight (deal 3/3, seed personal-portfolio-student-guitarist-038e·1fd72b71·2026-12-03·r0) · job: hire · draw: manual
- * hero: Settled, head and line over six live strings · nav: edge-aligned, wordmark, four links and the sound switch · footer: mast · imagery: the product, screenshots of Follicle and Dr. Smith · signature: six guitar strings behind the whole page, plucked by pointer or finger, tuned E A D G B E
+ * hero: Settled, head and line over six live strings · nav: edge-aligned, wordmark, four links and the sound switch · footer: mast · imagery: the product, screenshots of Follicle and Dr. Smith · signature: six guitar strings behind the whole page, plucked by pointer or finger, holding R&B or jazz chords that change with each strum
  * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, no photos of Bimbola or of playing yet; slots are named in the hand-over */
 /* Hallmark · note · theme motion says nothing follows the cursor; the user asked for a pointer-reactive background, so the strings answer the pointer and settle */
-@import url("./tokens.css?v=2");
+@import url("./tokens.css?v=3");
 @import url("./base.css");
 
 body { font-stretch: 100%; }
@@ -38,7 +39,30 @@ body { font-stretch: 100%; }
 .sound:hover { background: var(--color-paper-2); }
 .sound[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
 .sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (max-width: 48rem) { .nav ul { display: none; } }
+@media (max-width: 48rem) { .nav ul { display: none; } .nav .container { gap: var(--space-xs); } }
+
+/* shade picker */
+.shade-btn { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.dab { width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); }
+.shades { position: fixed; inset: 76px max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) auto auto; width: min(320px, calc(100% - 32px)); margin: 0; padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); }
+.shades label { display: block; margin-top: var(--space-md); color: var(--color-muted); }
+.shades__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-sm); }
+.shades__row button { min-height: 44px; border: 2px solid transparent; background: oklch(76% 0.14 var(--s)); cursor: pointer; }
+.shades [data-hue="155"] { --s: 155; } .shades [data-hue="195"] { --s: 195; } .shades [data-hue="240"] { --s: 240; } .shades [data-hue="280"] { --s: 280; } .shades [data-hue="325"] { --s: 325; } .shades [data-hue="10"] { --s: 10; } .shades [data-hue="45"] { --s: 45; } .shades [data-hue="85"] { --s: 85; }
+.shades__row button:hover { background: oklch(84% 0.14 var(--s)); } .shades__row button:active { transform: translateY(1px); }
+.shades__row button[aria-pressed="true"] { border-color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-paper-2); }
+.shades button:focus-visible, .shades input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.shades input { width: 100%; height: 44px; margin: 0; accent-color: var(--color-accent); cursor: pointer; }
+
+/* chord style and the chord being played */
+.tune { display: flex; margin-top: var(--space-lg); flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+.tune__pick { display: flex; border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); }
+.tune__pick button { min-height: 44px; padding: 0 var(--space-md); border: 0; background: none; color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.tune__pick button:hover { background: var(--color-paper-3); } .tune__pick button:active { transform: translateY(1px); }
+.tune__pick button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tune__pick button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.tune__chord { min-width: 7.5em; font-size: var(--text-lg); }
+.tune .hint { flex-basis: 100%; margin: 0; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-hair) solid transparent; border-radius: var(--radius-pill); font-weight: 500; text-decoration: none; color: var(--color-ink); cursor: pointer; background: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -200,9 +224,19 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
         <li><a href="#camera">Camera</a></li>
         <li><a href="#resume">Resume</a></li>
       </ul>
+      <button class="sound shade-btn" type="button" popovertarget="shades"><span class="dab" aria-hidden="true"></span>Shade</button>
       <button class="sound" type="button" aria-pressed="false" id="sound">Sound off</button>
     </div>
   </nav>
+
+  <div class="shades" id="shades" popover>
+    <p id="shades-h">Pick a shade</p>
+    <div class="shades__row" role="group" aria-labelledby="shades-h">
+      <button type="button" data-hue="155" aria-label="Pine green"></button><button type="button" data-hue="195" aria-label="Teal"></button><button type="button" data-hue="240" aria-label="Ocean blue"></button><button type="button" data-hue="280" aria-label="Indigo"></button><button type="button" data-hue="325" aria-label="Plum"></button><button type="button" data-hue="10" aria-label="Rose"></button><button type="button" data-hue="45" aria-label="Copper"></button><button type="button" data-hue="85" aria-label="Gold"></button>
+    </div>
+    <label for="hue">Or slide to any color</label>
+    <input id="hue" type="range" min="0" max="360" value="155">
+  </div>
 
   <main id="top">
     <header class="hero container settle">
@@ -212,7 +246,11 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
         <a class="btn btn--primary" href="#projects">See what I'm building</a>
         <a class="btn btn--secondary" href="#resume">Resume</a>
       </div>
-      <p class="hint">Run your pointer or finger across the strings. Turn sound on to hear them.</p>
+      <div class="tune">
+        <div class="tune__pick" role="group" aria-label="Chord style"><button type="button" data-style="rnb" aria-pressed="true">R&amp;B</button><button type="button" data-style="jazz" aria-pressed="false">Jazz</button></div>
+        <p class="tune__chord" id="chord">Fmaj9</p>
+        <p class="hint">Strum the strings or scroll. The chords change as you go. Turn sound on to hear them.</p>
+      </div>
     </header>
 
     <section id="projects" aria-labelledby="projects-head">
@@ -410,136 +448,6 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
   requestAnimationFrame(tick);
 })();
 
-/* ---------- the strings ---------- */
-(() => {
-  const cvs = document.getElementById('strings');
-  const ctx = cvs.getContext('2d');
-  const css = getComputedStyle(document.documentElement);
-  const C_RULE = css.getPropertyValue('--color-rule-2').trim();
-  const C_LIT = css.getPropertyValue('--color-accent').trim();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NOTES = [329.63, 246.94, 196.0, 146.83, 110.0, 82.41]; // high e on top, like tab
-  const N = 72;
-  let W = 0, H = 0, dpr = 1;
-  const strings = NOTES.map((f, i) => ({ f, i, y: 0, w: 1 + i * 0.45, pos: new Float32Array(N), vel: new Float32Array(N), energy: 0 }));
-
-  function layout() {
-    dpr = Math.min(2, devicePixelRatio || 1);
-    W = innerWidth; H = innerHeight;
-    cvs.width = W * dpr; cvs.height = H * dpr;
-    const top = H * 0.16, gap = (H * 0.62) / 5;
-    strings.forEach((s, i) => { s.y = top + gap * i; });
-    draw();
-  }
-
-  /* sound: Karplus-Strong pluck, only after the switch is pressed */
-  let ac = null, soundOn = false;
-  const btn = document.getElementById('sound');
-  btn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    btn.setAttribute('aria-pressed', soundOn);
-    btn.textContent = soundOn ? 'Sound on' : 'Sound off';
-    if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-    if (ac && ac.state === 'suspended') ac.resume();
-  });
-  function pluckSound(f, amt) {
-    if (!soundOn || !ac) return;
-    const sr = ac.sampleRate, len = Math.floor(sr * 2.2), buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
-    const p = Math.round(sr / f), ring = new Float32Array(p);
-    for (let i = 0; i < p; i++) ring[i] = Math.random() * 2 - 1;
-    let k = 0;
-    for (let i = 0; i < len; i++) { const n = (k + 1) % p; const v = 0.4985 * (ring[k] + ring[n]); d[i] = ring[k]; ring[k] = v; k = n; }
-    const src = ac.createBufferSource(), g = ac.createGain();
-    src.buffer = buf; g.gain.value = Math.min(0.35, 0.08 + amt * 0.01);
-    src.connect(g).connect(ac.destination); src.start();
-  }
-
-  function pluck(s, x, amt) {
-    const at = Math.max(2, Math.min(N - 3, Math.round((x / W) * (N - 1))));
-    const a = Math.max(-26, Math.min(26, amt));
-    for (let j = 1; j < N - 1; j++) {
-      const shape = j <= at ? j / at : (N - 1 - j) / (N - 1 - at);
-      s.pos[j] += a * shape; s.vel[j] = 0;
-    }
-    s.energy = 1;
-    pluckSound(s.f, Math.abs(a));
-    wake();
-  }
-
-  /* pointer and touch: crossing a string plucks it */
-  let px = null, py = null;
-  function move(x, y) {
-    if (px !== null) {
-      for (const s of strings) {
-        if ((py - s.y) * (y - s.y) < 0) {
-          const t = (s.y - py) / (y - py), cx = px + (x - px) * t;
-          pluck(s, cx, (y - py) * 0.9 + (y > py ? 6 : -6));
-        }
-      }
-    }
-    px = x; py = y;
-  }
-  addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
-  addEventListener('pointerleave', () => { px = py = null; });
-  addEventListener('touchstart', (e) => { const t = e.touches[0]; px = t.clientX; py = t.clientY; }, { passive: true });
-  addEventListener('touchmove', (e) => { const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: true });
-  /* scrolling brushes the strings lightly */
-  let lastScroll = scrollY;
-  addEventListener('scroll', () => {
-    const d = scrollY - lastScroll; lastScroll = scrollY;
-    if (Math.abs(d) > 14 && !reduce) {
-      const s = strings[Math.floor(Math.random() * 6)];
-      pluck(s, W * (0.2 + Math.random() * 0.6), Math.sign(d) * Math.min(10, Math.abs(d) * 0.15));
-    }
-  }, { passive: true });
-
-  function step() {
-    let any = false;
-    for (const s of strings) {
-      if (s.energy < 0.002) continue;
-      any = true;
-      const k = 0.42, damp = 0.985 - s.i * 0.002;
-      for (let sub = 0; sub < 2; sub++) {
-        for (let j = 1; j < N - 1; j++) s.vel[j] = (s.vel[j] + k * (s.pos[j - 1] + s.pos[j + 1] - 2 * s.pos[j])) * damp;
-        for (let j = 1; j < N - 1; j++) s.pos[j] += s.vel[j];
-      }
-      let e = 0; for (let j = 0; j < N; j++) e = Math.max(e, Math.abs(s.pos[j]));
-      s.energy = Math.min(1, e / 12);
-      if (e < 0.05) { s.pos.fill(0); s.vel.fill(0); s.energy = 0; }
-    }
-    return any;
-  }
-
-  function draw() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    for (const s of strings) {
-      ctx.beginPath();
-      for (let j = 0; j < N; j++) {
-        const x = (j / (N - 1)) * W, y = s.y + (reduce ? 0 : s.pos[j]);
-        j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-      ctx.lineWidth = s.w;
-      ctx.strokeStyle = C_RULE; ctx.globalAlpha = 1; ctx.stroke();
-      if (s.energy > 0.01 && !reduce) { ctx.strokeStyle = C_LIT; ctx.globalAlpha = Math.min(0.9, s.energy); ctx.stroke(); }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  let running = false;
-  function frame() {
-    const any = step();
-    draw();
-    if (any && !document.hidden) requestAnimationFrame(frame); else running = false;
-  }
-  function wake() { if (reduce) return; if (!running) { running = true; requestAnimationFrame(frame); } }
-
-  addEventListener('resize', layout);
-  layout();
-  /* one soft strum on load so the strings announce themselves */
-  if (!reduce) setTimeout(() => strings.forEach((s, i) => setTimeout(() => { const was = soundOn; soundOn = false; pluck(s, W * 0.72, 7); soundOn = was; }, i * 70)), 500);
-})();
-
 /* ---------- live counts ---------- */
 (() => {
   const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n);
@@ -587,6 +495,8 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
   }).catch(off);
 })();
 </script>
-<script type="module" src="instruments.js?v=6"></script>
+<script type="module" src="strings.js?v=1"></script>
+<script type="module" src="shade.js?v=1"></script>
+<script type="module" src="instruments.js?v=7"></script>
 </body>
 </html>

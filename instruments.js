@@ -522,5 +522,7 @@ if (stage) {
   else stage.insertAdjacentHTML('afterbegin', '<p class="muted">This browser cannot draw the 3D instruments.</p>');
   document.querySelectorAll('[data-inst]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.inst)));
   if (demoBtn) demoBtn.addEventListener('click', () => { if (timers.length) { stopDemo(); return; } if (!rig) return; A(); demoBtn.setAttribute('aria-busy', 'true'); demoBtn.textContent = 'Stop'; DEMO[current](); });
+  // a new shade: reread the colours, then redraw the instrument in them
+  addEventListener('shade-settled', () => { const was = C.line.getHex(); C.line = tok('--color-accent'); C.dim = tok('--color-accent-2'); C.fill = tok('--color-paper-3'); C.deep = tok('--color-paper-2'); C.ink = tok('--color-ink'); if (C.line.getHex() !== was) pick(current); });
   pick('guitar');
 }
