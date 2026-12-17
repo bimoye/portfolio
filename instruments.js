@@ -4,7 +4,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 const INST = {
-  guitar: { years: '5', unit: 'years on guitar', fact: 'The strings behind this page. A semi-hollow here, clean and warm, open-tuned to a lush R&B chord.', hint: 'Hold and drag across the strings to strum. Faster strums play louder.', tool: 'pick', cam: { t: [1.2, 0, 0], az: 0, el: 0.12, d: 13 } },
+  guitar: { years: '5', unit: 'years on guitar', fact: 'Semi-hollow, clean and warm, open-tuned to a lush R&B chord.', hint: 'Hold and drag across the strings to strum. Faster strums play louder.', tool: 'pick', cam: { t: [1.2, 0, 0], az: 0, el: 0.12, d: 13 } },
   bass:   { years: '4', unit: 'years on bass', fact: 'Four strings, E A D G, with the round, warm tone of a church bass.', hint: 'Hold and drag across the strings, or tap one.', tool: 'pick', cam: { t: [1.6, 0, 0], az: 0, el: 0.12, d: 14.5 } },
   piano:  { years: '2', unit: 'years on piano', fact: 'Two octaves of a warm, soft electric piano.', hint: 'Tap the keys, or hold and slide along them.', tool: 'finger', cam: { t: [0, 0, 0.3], az: 0, el: 0.8, d: 11 } },
   drums:  { years: '10', unit: 'years-ish on drums', fact: 'My first instrument, and my worst.', hint: 'Every drum and cymbal plays. Hit them.', tool: 'stick', cam: { t: [0, 1.9, 0], az: 0, el: 0.28, d: 10.5 } },

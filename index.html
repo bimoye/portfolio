@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bimbola Oyelade: software and strings</title>
 <meta name="description" content="Bimbola Oyelade, computer science student at the University of North Texas. Projects, music, resume and links.">
+<link rel="canonical" href="https://bimbola.vercel.app/">
+<meta name="theme-color" content="#02110a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bimbola.vercel.app/">
+<meta property="og:title" content="Bimbola Oyelade: software and strings">
+<meta property="og:description" content="Computer science student at the University of North Texas. Four live projects, a playable guitar and a resume.">
+<meta property="og:image" content="https://bimbola.vercel.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The portfolio’s first screen: Hi, I’m Bimbola. I build things, over six green guitar strings">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="pick.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="pick-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,22 +35,27 @@ body { font-stretch: 100%; }
 #strings { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
 .page { position: relative; z-index: var(--z-base); }
 
+/* skip link */
+.skip { position: fixed; left: var(--space-md); top: -80px; z-index: var(--z-toast); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus { top: var(--space-md); }
+
 /* nav */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 82%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 97%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .nav .container { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 500; text-decoration: none; margin-right: auto; }
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; gap: var(--space-xs); font-weight: 500; text-decoration: none; margin-right: auto; }
 .pick { width: 28px; height: 28px; transition: transform var(--dur-short) var(--ease-out); }
 .pick__body { fill: var(--color-accent); }
 .pick__mark { stroke: var(--color-accent-ink); }
 .wordmark:hover .pick { transform: rotate(-12deg); }
 .nav ul { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); color: var(--color-muted); }
 .nav a { text-decoration: none; }
+.nav li a { display: inline-flex; align-items: center; min-height: 44px; }
 .nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
-.sound { min-height: 40px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); background: none; color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.sound { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); background: none; color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .sound:hover { background: var(--color-paper-2); }
 .sound[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
 .sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@media (max-width: 48rem) { .nav ul { display: none; } .nav .container { gap: var(--space-xs); } }
+@media (max-width: 48rem) { .nav .container { flex-wrap: wrap; gap: 0 var(--space-xs); padding-top: 10px; } .nav ul { order: 1; flex-basis: 100%; justify-content: space-between; gap: 0; } .hero { min-height: calc(100svh - 99px); } .shades { top: 112px; } }
 
 section[tabindex="-1"]:focus { outline: none; }
 
@@ -191,7 +207,7 @@ section.block { padding-block: var(--section-gap-s); }
 .stat:hover { background: var(--color-paper-3); }
 .stat:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .stat .fig { font-size: var(--text-display-s); }
-.stat .fig[data-empty] { color: var(--color-rule-2); }
+.stat .fig--word { font-size: var(--text-title); line-height: 1.1; letter-spacing: 0; }
 .stat .note { font-size: var(--text-xs); color: var(--color-muted); }
 .stat .note[data-live] { color: var(--color-accent); }
 @media (max-width: 64rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:last-child { grid-column: 1 / -1; } }
@@ -208,12 +224,14 @@ section.block { padding-block: var(--section-gap-s); }
 footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
 .mast { font-size: clamp(3rem, 12vw, 11rem); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: -0.03em; line-height: 0.9; margin-bottom: var(--space-xl); overflow-wrap: break-word; min-width: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
-.foot ul { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
-.foot a { text-decoration: none; color: var(--color-ink); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--color-ink); }
+.foot p { align-self: center; }
 .foot a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 <canvas id="strings" aria-hidden="true"></canvas>
 <div class="page">
   <nav class="nav" aria-label="Main">
@@ -245,7 +263,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
       <h1>Hi, I&rsquo;m Bimbola. I build things.</h1>
       <p class="lead">Computer science at the University of North Texas, looking for software engineering internships.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See what I'm building</a>
+        <a class="btn btn--primary" href="#projects">See what I’m building</a>
         <a class="btn btn--secondary" href="#resume">Resume</a>
       </div>
       <div class="tune">
@@ -294,7 +312,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
             <div class="project__body">
               <p class="status"><strong>Live</strong> on Vercel</p>
               <h3>Handhold</h3>
-              <p class="muted">A free app that plans your day three ways, checks in on how you're doing and guides your breathing with your phone's vibration.</p>
+              <p class="muted">A free app that plans your day three ways, checks in on how you’re doing and guides your breathing, with vibration on Android phones.</p>
               <div class="actions"><a class="btn btn--secondary" href="https://handholdapp.vercel.app" target="_blank" rel="noopener">Open Handhold</a></div>
             </div>
           </article>
@@ -306,8 +324,8 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
       <div class="container">
         <div class="head"><h2 id="skills-head">What I work with</h2></div>
         <ul class="rows">
-          <li><h3>Languages</h3><p>C++, Python, Java</p></li>
-          <li><h3>Web</h3><p>HTML, CSS, JSON, three.js, deploys on Vercel</p></li>
+          <li><h3>Languages</h3><p>Python, C++, Java, JavaScript</p></li>
+          <li><h3>Web and tools</h3><p>HTML, CSS, JSON, three.js, Web Audio, Git, GitHub, Vercel</p></li>
           <li><h3>How I build</h3><p>Vibecoding with guardrails: I set the concept, the taste and the rules, direct a team of AI agents through design, code and testing, then break what they build, refine it and ship it.</p></li>
         </ul>
       </div>
@@ -317,7 +335,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
       <div class="container music__grid">
         <div>
           <p class="fig" id="inst-fig"><span id="inst-years">5</span><small id="inst-unit">years on guitar</small></p>
-          <p class="inst-fact" id="inst-fact" aria-live="polite">The strings behind this page.</p>
+          <p class="inst-fact" id="inst-fact" aria-live="polite">Semi-hollow, clean and warm, open-tuned to a lush R&amp;B chord.</p>
         </div>
         <div>
           <h2 id="music-head">The strings behind this page are mine.</h2>
@@ -353,32 +371,32 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
       <div class="container">
         <div class="head">
           <h2 id="links-head">Find me</h2>
-          <p class="muted">Counts marked live update on their own.</p>
+          <p class="muted">Numbers marked live update on their own.</p>
         </div>
         <div class="stats">
           <a class="stat" href="https://github.com/bimoye" target="_blank" rel="noopener" data-platform="github">
             <span class="label">GitHub, @bimoye</span>
-            <span class="fig" data-empty>0</span>
-            <span class="note">Followers</span>
+            <span class="fig fig--word">Code</span>
+            <span class="note">Opens GitHub</span>
           </a>
           <a class="stat" href="https://www.youtube.com/@codenameb0" target="_blank" rel="noopener" data-platform="youtube">
             <span class="label">YouTube, @codenameb0</span>
-            <span class="fig" data-empty>0</span>
-            <span class="note">Not connected yet</span>
+            <span class="fig fig--word">Watch</span>
+            <span class="note">Opens YouTube</span>
           </a>
           <a class="stat" href="https://www.tiktok.com/@codenameb0" target="_blank" rel="noopener" data-platform="tiktok">
             <span class="label">TikTok, @codenameb0</span>
-            <span class="fig" data-empty>0</span>
-            <span class="note">Not connected yet</span>
+            <span class="fig fig--word">Follow</span>
+            <span class="note">Opens TikTok</span>
           </a>
           <a class="stat" href="https://www.instagram.com/codenameb0" target="_blank" rel="noopener" data-platform="instagram">
             <span class="label">Instagram, @codenameb0</span>
-            <span class="fig" data-empty>0</span>
-            <span class="note">Not connected yet</span>
+            <span class="fig fig--word">Follow</span>
+            <span class="note">Opens Instagram</span>
           </a>
           <a class="stat" href="https://www.linkedin.com/in/boyelade06/" target="_blank" rel="noopener">
             <span class="label">LinkedIn</span>
-            <span class="fig" style="font-size: var(--text-title)">Connect</span>
+            <span class="fig fig--word">Connect</span>
             <span class="note">Or email bimoye06@gmail.com</span>
           </a>
         </div>
@@ -397,7 +415,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
           </dl>
         </div>
         <div class="actions">
-          <a class="btn btn--primary" id="resume-btn" href="resume.pdf" download aria-disabled="true">Download resume (PDF)</a>
+          <a class="btn btn--primary" id="resume-btn" href="resume.pdf" download>Download resume (PDF)</a>
           <a class="btn btn--secondary" href="mailto:bimoye06@gmail.com">Email me</a>
         </div>
       </div>
@@ -410,7 +428,6 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
       <p style="margin-bottom: var(--space-xl)"><a class="btn btn--secondary" href="mailto:bimoye06@gmail.com">Say hi: bimoye06@gmail.com</a></p>
       <div class="foot">
         <ul>
-          <li><a href="mailto:bimoye06@gmail.com">bimoye06@gmail.com</a></li>
           <li><a href="https://github.com/bimoye" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/boyelade06/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://www.youtube.com/@codenameb0" target="_blank" rel="noopener">YouTube</a></li>
@@ -457,7 +474,7 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
     const card = document.querySelector(`[data-platform="${platform}"]`);
     if (!card || count == null) return;
     const f = card.querySelector('.fig'), n = card.querySelector('.note');
-    f.textContent = fmt(count); f.removeAttribute('data-empty');
+    f.textContent = fmt(count); f.classList.remove('fig--word');
     n.textContent = note; n.setAttribute('data-live', '');
   };
   const cached = (key, ms, get) => {
@@ -466,7 +483,7 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
   };
   /* GitHub: public API, free, no key */
   cached('gh-bimoye', 36e5, () => fetch('https://api.github.com/users/bimoye').then((r) => r.ok ? r.json() : Promise.reject()))
-    .then((u) => show('github', u.followers, `Followers, live. ${u.public_repos} public repo${u.public_repos === 1 ? "" : "s"}`)).catch(() => {});
+    .then((u) => show('github', u.public_repos || null, `Public project${u.public_repos === 1 ? '' : 's'}, live`)).catch(() => {});
   /* YouTube, TikTok, Instagram: through /api/stats once it is deployed with keys */
   fetch('/api/stats').then((r) => r.ok ? r.json() : Promise.reject()).then((s) => {
     if (s.youtube) show('youtube', s.youtube, 'Subscribers, live');
@@ -486,20 +503,10 @@ const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
     r.replaceChildren(f);
   });
 })();
-
-/* ---------- resume: the button turns on when resume.pdf is in this folder ---------- */
-(() => {
-  const b = document.getElementById('resume-btn');
-  const off = () => { b.setAttribute('aria-disabled', 'true'); b.textContent = 'Resume PDF coming soon'; };
-  b.addEventListener('click', (e) => { if (b.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
-  fetch('resume.pdf', { method: 'HEAD' }).then((r) => {
-    if (r.ok && (r.headers.get('content-type') || '').includes('pdf')) b.removeAttribute('aria-disabled'); else off();
-  }).catch(off);
-})();
 </script>
 <script type="module" src="glide.js?v=1"></script>
 <script type="module" src="strings.js?v=2"></script>
 <script type="module" src="shade.js?v=1"></script>
-<script type="module" src="instruments.js?v=7"></script>
+<script type="module" src="instruments.js?v=8"></script>
 </body>
 </html>
