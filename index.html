@@ -281,6 +281,15 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
         </div>
         <div class="projects" id="project-list">
           <article class="project">
+            <figure class="project__shot"><img src="shots/greatshift.jpg" width="1440" height="900" alt="The Great Shift: two fighters trading blows on a painted crossroads at night, ringed by taxis, a crowd and glowing billboards" loading="lazy"></figure>
+            <div class="project__body">
+              <p class="status"><strong>Live</strong> on Vercel</p>
+              <h3>The Great Shift</h3>
+              <p class="muted">A free 3D fighting and shooting game that runs in the browser: 12 fighters, 12 modes, and online rooms for up to four people. Needs a computer with a keyboard and mouse.</p>
+              <div class="actions"><a class="btn btn--secondary" href="https://playthegreatshift.vercel.app" target="_blank" rel="noopener">Play The Great Shift</a></div>
+            </div>
+          </article>
+          <article class="project">
             <figure class="project__shot"><img src="shots/dryrun.jpg" width="1440" height="900" alt="Dry Run home page: a real trading day drawn as candlesticks above the headline Lose pretend money first" loading="lazy"></figure>
             <div class="project__body">
               <p class="status"><strong>Live</strong> on Vercel</p>
@@ -442,7 +451,7 @@ footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--
 
 <script>
 /* ---------- projects banner: add a name here and it joins the loop ---------- */
-const ACTIVE = ['Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
+const ACTIVE = ['The Great Shift', 'Dry Run', 'Follicle', 'Dr. Smith', 'Handhold'];
 (() => {
   const track = document.getElementById('marquee');
   const set = [];
